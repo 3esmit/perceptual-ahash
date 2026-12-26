@@ -4,7 +4,11 @@ Version 0.1.0
 
 Rust implementation of the 64-bit ImageHash average hash for RGB images.
 
-[**Benchmark results**](#performance) · **2.10× to 4.99× speedup** over the reference across 5 inputs. Rust used **52.32% to 79.98% less time** per call. All 5 outputs matched.
+| Reference | Median time saved | Speedup range | Rust faster | Exact matches |
+| --- | ---: | ---: | ---: | ---: |
+| ImageHash 4.3.2 | **59.50%** | 2.10×–4.99× | 5/5 | 5/5 |
+
+Each case counts equally in the median. [See per-input timings and resource use](#performance).
 
 ## Usage
 
@@ -30,7 +34,7 @@ Lanczos resampling produces an 8×8 grayscale image. Pixels strictly brighter th
 
 ## Performance
 
-Times are medians per call. **Time vs. reference** shows the percentage of time saved or added. **Speedup** is reference time divided by Rust time. Values above 1× favor Rust.
+Times are medians per call. Time saved is the difference between the reference and Rust times divided by the reference time. Speedup is the reference time divided by the Rust time. Values above 1× favor Rust.
 
 ### `hash` vs. ImageHash 4.3.2
 
